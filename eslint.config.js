@@ -10,6 +10,7 @@ export default defineConfig(
     "next-env.d.ts",
     "src/lib/supabase/database.types.ts",
     "supabase/functions/",
+    "scripts/",
   ]),
   nextVitals,
   js.configs.recommended,
