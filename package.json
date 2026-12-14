@@ -24,8 +24,9 @@
     "db:push": "supabase db push --linked",
     "functions:serve": "supabase functions serve",
     "functions:check": "cd supabase/functions && deno fmt --check && deno lint && deno check .",
-    "functions:test": "cd supabase/functions && deno test --allow-env --allow-net --allow-read",
-    "functions:deploy": "supabase functions deploy"
+    "functions:test": "cd supabase/functions && deno test --env-file=../../.env.test --allow-env --allow-net --allow-read",
+    "functions:deploy": "supabase functions deploy",
+    "stripe:seed": "deno run --config supabase/functions/deno.json --env-file=supabase/functions/.env --allow-env --allow-net --allow-read scripts/stripe-seed.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

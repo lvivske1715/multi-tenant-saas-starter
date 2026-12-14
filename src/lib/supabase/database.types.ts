@@ -85,14 +85,14 @@ isOneToOne: false
                   ]
                 },"organizations": {
                   Row: {
-                    "created_at": string,"id": string,"name": string,"slug": string
+                    "created_at": string,"id": string,"name": string,"slug": string,"trial_used_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: string,"name": string,"slug": string
+                    "created_at"?: string,"id"?: string,"name": string,"slug": string,"trial_used_at"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"name"?: string,"slug"?: string
+                    "created_at"?: string,"id"?: string,"name"?: string,"slug"?: string,"trial_used_at"?: string | null
                   }
                   Relationships: [
                     
@@ -117,6 +117,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"subscriptions": {
+                  Row: {
+                    "cancel_at_period_end": boolean,"canceled_at": string | null,"created_at": string,"current_period_end": string | null,"id": string,"interval": string,"organization_id": string,"plan": string,"status": string,"trial_end": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id": string,"interval": string,"organization_id": string,"plan": string,"status": string,"trial_end"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "cancel_at_period_end"?: boolean,"canceled_at"?: string | null,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"interval"?: string,"organization_id"?: string,"plan"?: string,"status"?: string,"trial_end"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "subscriptions_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -125,6 +145,12 @@ isOneToOne: false
           Functions: {
             "accept_invitation":
 { Args: { "invitation_id": string }; Returns: string
+                           },
+"billing_customer_for_organization":
+{ Args: { "organization_id": string }; Returns: string
+                           },
+"billing_organization_for_customer":
+{ Args: { "stripe_customer_id": string }; Returns: string
                            },
 "change_member_role":
 { Args: { "organization_id": string,"role": Database["public"]['Enums']["membership_role"],"user_id": string }; Returns: undefined
@@ -135,8 +161,14 @@ isOneToOne: false
 "leave_organization":
 { Args: { "organization_id": string }; Returns: undefined
                            },
+"link_billing_customer":
+{ Args: { "organization_id": string,"stripe_customer_id": string }; Returns: string
+                           },
 "remove_member":
 { Args: { "organization_id": string,"user_id": string }; Returns: undefined
+                           },
+"sync_subscription":
+{ Args: { "fetched_at": string,"subscription": Json }; Returns: boolean
                            },
 "transfer_ownership":
 { Args: { "organization_id": string,"user_id": string }; Returns: undefined

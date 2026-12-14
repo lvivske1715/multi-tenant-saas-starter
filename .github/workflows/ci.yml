@@ -58,9 +58,6 @@ jobs:
       - working-directory: supabase/functions
         run: deno check .
 
-      - working-directory: supabase/functions
-        run: deno test --allow-env --allow-net --allow-read
-
   db:
     name: Database
     runs-on: ubuntu-latest
@@ -74,6 +71,10 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: yarn
+
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed
+        with:
+          deno-version: v2.x
 
       - run: yarn install --immutable
 
@@ -90,6 +91,8 @@ jobs:
         run: yarn db:env:test > .env.test
 
       - run: yarn test
+
+      - run: yarn functions:test
 
   audit:
     name: Dependency audit
