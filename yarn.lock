@@ -1068,6 +1068,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@supabase/auth-js@npm:2.120.0":
+  version: 2.120.0
+  resolution: "@supabase/auth-js@npm:2.120.0"
+  dependencies:
+    tslib: "npm:2.8.1"
+  checksum: 10c0/4869b30e640c3b6b3700cef6cb591eac3378186a48df4804a49b18efd7a733ae64a54a488015161041cb92c954fbc9f75dc626ea8b9881fadabfdc40bd7c18f5
+  languageName: node
+  linkType: hard
+
 "@supabase/cli-darwin-arm64@npm:3.6.0":
   version: 3.6.0
   resolution: "@supabase/cli-darwin-arm64@npm:3.6.0"
@@ -1121,6 +1130,80 @@ __metadata:
   version: 3.6.0
   resolution: "@supabase/cli-windows-x64@npm:3.6.0"
   conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@supabase/functions-js@npm:2.120.0":
+  version: 2.120.0
+  resolution: "@supabase/functions-js@npm:2.120.0"
+  dependencies:
+    tslib: "npm:2.8.1"
+  checksum: 10c0/dfc8d6cb3d7993f885fe7ada50b3246b4765010cfb930fb448853ec875746762ffd590c79b332d632a663143aeacf00e46076a398c64e390fea9a04fdc7daab7
+  languageName: node
+  linkType: hard
+
+"@supabase/phoenix@npm:0.4.5":
+  version: 0.4.5
+  resolution: "@supabase/phoenix@npm:0.4.5"
+  checksum: 10c0/33be3994c870eb3a5f89d3bf6d57783a14f49f710b15e852f85c9750b45f3db5a637b30f7046474fa88f40cce50620e3bce18a27d9819ae16be792776bbfeb9c
+  languageName: node
+  linkType: hard
+
+"@supabase/postgrest-js@npm:2.120.0":
+  version: 2.120.0
+  resolution: "@supabase/postgrest-js@npm:2.120.0"
+  dependencies:
+    tslib: "npm:2.8.1"
+  checksum: 10c0/e08caf38b2c22661ff69a2339dbd21eea4033b7c1e8b4b1b702bbbf5d8f96b894c1abcc35cf21f6f80fb4b85707ce991a4ba639556c15f638d463719bd3a2431
+  languageName: node
+  linkType: hard
+
+"@supabase/realtime-js@npm:2.120.0":
+  version: 2.120.0
+  resolution: "@supabase/realtime-js@npm:2.120.0"
+  dependencies:
+    "@supabase/phoenix": "npm:0.4.5"
+    tslib: "npm:2.8.1"
+  checksum: 10c0/3e2cdc48082511017ddbd29d4288188a3089ac863f80ad9dbae50b5bb4daa84214dde8d7d909d981e0994f2f87963dd47b632ca1e9b6f1e4565c966bcb601b98
+  languageName: node
+  linkType: hard
+
+"@supabase/ssr@npm:^0.12.7":
+  version: 0.12.7
+  resolution: "@supabase/ssr@npm:0.12.7"
+  dependencies:
+    cookie: "npm:^1.0.2"
+  peerDependencies:
+    "@supabase/supabase-js": ^2.114.0
+  checksum: 10c0/d1c02a6a5bb49f138c10c13e465b3d35d0abac779702c234bbd0fb7c46af73ba792202c33a0d11875bb77cab8284da40c4c0d5cde6b4942bd262bcd8e163b635
+  languageName: node
+  linkType: hard
+
+"@supabase/storage-js@npm:2.120.0":
+  version: 2.120.0
+  resolution: "@supabase/storage-js@npm:2.120.0"
+  dependencies:
+    iceberg-js: "npm:^0.8.1"
+    tslib: "npm:2.8.1"
+  checksum: 10c0/d4bece65052d69c621a95b713dfb259a9e893d734f1d3af7d894fcf02dff55dab1a9fc618b84119ca8790509ab712bc67216bba1a0f7928016f4022fa65e5646
+  languageName: node
+  linkType: hard
+
+"@supabase/supabase-js@npm:^2.120.0":
+  version: 2.120.0
+  resolution: "@supabase/supabase-js@npm:2.120.0"
+  dependencies:
+    "@supabase/auth-js": "npm:2.120.0"
+    "@supabase/functions-js": "npm:2.120.0"
+    "@supabase/postgrest-js": "npm:2.120.0"
+    "@supabase/realtime-js": "npm:2.120.0"
+    "@supabase/storage-js": "npm:2.120.0"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.0.0"
+  peerDependenciesMeta:
+    "@opentelemetry/api":
+      optional: true
+  checksum: 10c0/967929f4132c87db11e188b9d326e77080bb848f4c5c68fe1ff662c596479e82b42253c0f3fe6b2beae024f48c6f5e01bfbe5554d092de50b7c1cef1202d64da
   languageName: node
   linkType: hard
 
@@ -2083,6 +2166,13 @@ __metadata:
   version: 2.0.0
   resolution: "convert-source-map@npm:2.0.0"
   checksum: 10c0/8f2f7a27a1a011cc6cc88cc4da2d7d0cfa5ee0369508baae3d98c260bb3ac520691464e5bbe4ae7cdf09860c1d69ecc6f70c63c6e7c7f7e3f18ec08484dc7d9b
+  languageName: node
+  linkType: hard
+
+"cookie@npm:^1.0.2":
+  version: 1.1.1
+  resolution: "cookie@npm:1.1.1"
+  checksum: 10c0/79c4ddc0fcad9c4f045f826f42edf54bcc921a29586a4558b0898277fa89fb47be95bc384c2253f493af7b29500c830da28341274527328f18eba9f58afa112c
   languageName: node
   linkType: hard
 
@@ -3118,6 +3208,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"iceberg-js@npm:^0.8.1":
+  version: 0.8.1
+  resolution: "iceberg-js@npm:0.8.1"
+  checksum: 10c0/e504da64cc26e8ad7c5344353a7203c671a740c14eb6086f20505f5e9739cab774493e616032530c962df97f2a855115cc2e89a47dd81581df5917b21a69ec48
+  languageName: node
+  linkType: hard
+
 "ignore@npm:^5.2.0":
   version: 5.3.2
   resolution: "ignore@npm:5.3.2"
@@ -3804,6 +3901,8 @@ __metadata:
   resolution: "multi-tenant-saas-starter@workspace:."
   dependencies:
     "@eslint/js": "npm:^9.39.5"
+    "@supabase/ssr": "npm:^0.12.7"
+    "@supabase/supabase-js": "npm:^2.120.0"
     "@tailwindcss/postcss": "npm:^4.3.5"
     "@types/node": "npm:^24.19.5"
     "@types/pg": "npm:^8.23.1"
@@ -3818,12 +3917,14 @@ __metadata:
     prettier: "npm:^3.10.2"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
+    server-only: "npm:^0.0.1"
     supabase: "npm:^3.6.0"
     tailwindcss: "npm:^4.3.5"
     typescript: "npm:~6.0.3"
     typescript-eslint: "npm:^8.75.0"
     vite: "npm:^8.4.2"
     vitest: "npm:^5.1.2"
+    zod: "npm:^4.6.7"
   languageName: unknown
   linkType: soft
 
@@ -4580,6 +4681,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"server-only@npm:^0.0.1":
+  version: 0.0.1
+  resolution: "server-only@npm:0.0.1"
+  checksum: 10c0/4704f0ef85da0be981af6d4ed8e739d39bcfd265b9c246a684060acda5642d0fdc6daffc2308e71e2682c5f508090978802eae0a77623c9b90a49f9ae68048d6
+  languageName: node
+  linkType: hard
+
 "set-function-length@npm:^1.2.2":
   version: 1.2.2
   resolution: "set-function-length@npm:1.2.2"
@@ -5045,6 +5153,13 @@ __metadata:
     minimist: "npm:^1.2.6"
     strip-bom: "npm:^3.0.0"
   checksum: 10c0/5b4f301a2b7a3766a986baf8fc0e177eb80bdba6e396792ff92dc23b5bca8bb279fc96517dcaaef63a3b49bebc6c4c833653ec58155780bc906bdbcf7dda0ef5
+  languageName: node
+  linkType: hard
+
+"tslib@npm:2.8.1":
+  version: 2.8.1
+  resolution: "tslib@npm:2.8.1"
+  checksum: 10c0/9c4759110a19c53f992d9aae23aac5ced636e99887b51b9e61def52611732872ff7668757d4e4c61f19691e36f4da981cd9485e869b4a7408d689f6bf1f14e62
   languageName: node
   linkType: hard
 
@@ -5530,7 +5645,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"zod@npm:^3.25.0 || ^4.0.0":
+"zod@npm:^3.25.0 || ^4.0.0, zod@npm:^4.6.7":
   version: 4.6.7
   resolution: "zod@npm:4.6.7"
   checksum: 10c0/4ce2eb14034317b7254e347ca37b5ad591cf8333147030cf05b9b5d31692d45073f7f2747aa50cf8c6b29012194d2b22978cecc89969cf34a0d18e89d0ee7d7b

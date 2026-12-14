@@ -33,8 +33,6 @@
   --destructive-soft: #fdecea;
   --destructive-border: #f1c4bf;
   --success: #1e7f4f;
-  --info-soft: #e6eef7;
-  --info-soft-foreground: #1f4e79;
 
   --border: #e3e6e9;
   --input: #d5dadf;
@@ -43,6 +41,8 @@
 }
 
 @theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 4px);
@@ -74,8 +74,6 @@
   --color-destructive-soft: var(--destructive-soft);
   --color-destructive-border: var(--destructive-border);
   --color-success: var(--success);
-  --color-info-soft: var(--info-soft);
-  --color-info-soft-foreground: var(--info-soft-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-track: var(--track);
