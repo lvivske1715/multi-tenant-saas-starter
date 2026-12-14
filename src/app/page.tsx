@@ -1,8 +1,8 @@
-export default function HomePage() {
-  return (
-    <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-3 px-6">
-      <h1 className="text-2xl font-semibold">Multi-tenant SaaS starter</h1>
-      <p className="text-muted-foreground">Next.js, Supabase and Stripe.</p>
-    </main>
-  );
+import { redirect } from "next/navigation";
+
+import { DEFAULT_NEXT, getCurrentUser, SIGN_IN } from "@/server/auth";
+
+export default async function HomePage() {
+  const user = await getCurrentUser();
+  redirect(user ? DEFAULT_NEXT : SIGN_IN);
 }
