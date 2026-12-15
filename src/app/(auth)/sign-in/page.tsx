@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import type { Route } from "next";
 
-import { safeNext } from "@/server/auth";
+import { DEFAULT_NEXT, safeNext } from "@/server/auth";
 
 import { AuthCard } from "../components/auth-card";
 import { SignInForm } from "../components/sign-in-form";
@@ -14,14 +15,19 @@ export default async function SignInPage({
   searchParams: Promise<{ next?: string }>;
 }) {
   const { next } = await searchParams;
+  const target = safeNext(next);
+  const signUpHref =
+    target === DEFAULT_NEXT
+      ? "/sign-up"
+      : `/sign-up?${new URLSearchParams({ next: target }).toString()}`;
 
   return (
     <>
       <AuthCard title="Sign in" description="Welcome back. Enter your details to continue.">
-        <SignInForm next={safeNext(next)} />
+        <SignInForm next={target} />
       </AuthCard>
       <p className="text-[14px] text-muted-foreground">
-        No account yet? <TextLink href="/sign-up">Create one</TextLink>
+        No account yet? <TextLink href={signUpHref as Route}>Create one</TextLink>
       </p>
     </>
   );
