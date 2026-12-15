@@ -17,6 +17,19 @@ export function preflight(req: Request): Response | null {
     : null;
 }
 
+export async function guarded(
+  name: string,
+  message: string,
+  run: () => Promise<Response>,
+): Promise<Response> {
+  try {
+    return await run();
+  } catch (error) {
+    console.error(`${name} failed`, error);
+    return json({ error: message }, 500);
+  }
+}
+
 export const unauthorized = () => json({ error: "unauthorized" }, 401);
 export const forbidden = () => json({ error: "forbidden" }, 403);
 export const badRequest = (error: string) => json({ error }, 400);

@@ -1,24 +1,18 @@
-import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
-import { getCurrentUser } from "@/server/auth";
+import { APP_NAME } from "@/lib/constants";
+import { resolveAppDestination, LAST_ORG_COOKIE } from "@/lib/routes";
+import { getMyOrganizations } from "@/server/organizations";
+import { requireUser } from "@/server/require-user";
 
-import { signOutAction } from "../(auth)/actions";
-
-export const metadata: Metadata = { title: "Home" };
+export const metadata = { title: APP_NAME };
 
 export default async function AppPage() {
-  const user = await getCurrentUser();
-
-  return (
-    <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-4 px-6">
-      <h1 className="text-2xl font-semibold tracking-tight">{user?.name ?? "Welcome"}</h1>
-      <p className="text-muted-foreground">{user?.email}</p>
-      <form action={signOutAction}>
-        <Button type="submit" variant="outline" fullWidth={false}>
-          Sign out
-        </Button>
-      </form>
-    </main>
-  );
+  const { client, user } = await requireUser();
+  const [organizations, store] = await Promise.all([
+    getMyOrganizations(client, user.id),
+    cookies(),
+  ]);
+  redirect(resolveAppDestination(organizations, store.get(LAST_ORG_COOKIE)?.value));
 }

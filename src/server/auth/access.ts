@@ -3,8 +3,10 @@ export const SIGN_IN = "/sign-in";
 
 const AUTH_PAGES = new Set([SIGN_IN, "/sign-up", "/forgot-password", "/check-email"]);
 
+const PUBLIC_PAGES = new Set(["/", "/auth/confirm", "/reset-password", ...AUTH_PAGES]);
+
 function isProtected(pathname: string) {
-  return pathname === DEFAULT_NEXT || pathname.startsWith(`${DEFAULT_NEXT}/`);
+  return !PUBLIC_PAGES.has(pathname);
 }
 
 export function accessRedirect({

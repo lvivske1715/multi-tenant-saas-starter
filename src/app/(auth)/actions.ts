@@ -104,7 +104,12 @@ export async function confirmEmailAction(formData: FormData): Promise<void> {
   redirect(emailLinkKind(link.type).next);
 }
 
-export async function signOutAction(): Promise<void> {
+export async function signOutAction(formData: FormData): Promise<void> {
   await signOut(await getSupabase());
-  redirect(SIGN_IN);
+  const next = safeNext(text(formData, "next"));
+  redirect(
+    next === DEFAULT_NEXT
+      ? SIGN_IN
+      : (`${SIGN_IN}?${new URLSearchParams({ next }).toString()}` as Route),
+  );
 }

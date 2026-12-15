@@ -118,4 +118,13 @@ describe("tenant isolation", () => {
     const audit = await a.client.from("audit_log").select().eq("organization_id", b.orgId);
     expect(audit).toMatchObject({ data: [], error: null });
   });
+
+  it("lists members only for the caller's own organization", async () => {
+    const own = await a.client.rpc("organization_members", { organization_id: a.orgId });
+    expect(own.error).toBeNull();
+    expect(own.data).toMatchObject([{ user_id: a.id, role: "owner" }]);
+
+    const foreign = await a.client.rpc("organization_members", { organization_id: b.orgId });
+    expect(foreign).toMatchObject({ data: [], error: null });
+  });
 });
