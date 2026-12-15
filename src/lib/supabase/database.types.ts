@@ -164,6 +164,11 @@ isOneToOne: false
 "link_billing_customer":
 { Args: { "organization_id": string,"stripe_customer_id": string }; Returns: string
                            },
+"organization_members":
+{ Args: { "organization_id": string }; Returns: {
+              "email": string,"joined_at": string,"name": string,"role": Database["public"]['Enums']["membership_role"],"user_id": string
+            }[]
+                           },
 "remove_member":
 { Args: { "organization_id": string,"user_id": string }; Returns: undefined
                            },

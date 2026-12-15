@@ -1,19 +1,35 @@
 import { forbidden, unauthorized } from "./http.ts";
-import { createUserClient } from "./supabase.ts";
+import { type Client, createUserClient } from "./supabase.ts";
+
+export type Caller = { id: string; email: string; name: string | null; client: Client };
 
 export async function requireOwner(req: Request, organizationId: string): Promise<Response | null> {
-  if (!req.headers.get("Authorization")) return unauthorized();
+  const caller = await requireUser(req);
+  if (caller instanceof Response) return caller;
 
-  const user = createUserClient(req);
-  const { data, error } = await user.auth.getUser();
-  if (error || !data.user) return unauthorized();
-
-  const { data: membership } = await user
+  const { data: membership } = await caller.client
     .from("memberships")
     .select("role")
     .eq("organization_id", organizationId)
-    .eq("user_id", data.user.id)
+    .eq("user_id", caller.id)
     .maybeSingle();
 
   return membership?.role === "owner" ? null : forbidden();
+}
+
+export async function requireUser(req: Request): Promise<Caller | Response> {
+  const token = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
+  if (!token) return unauthorized();
+
+  const client = createUserClient(req);
+  const { data, error } = await client.auth.getClaims(token);
+  if (error || !data?.claims.sub) return unauthorized();
+
+  const name = data.claims.user_metadata?.name;
+  return {
+    id: data.claims.sub,
+    email: data.claims.email ?? "",
+    name: typeof name === "string" && name !== "" ? name : null,
+    client,
+  };
 }

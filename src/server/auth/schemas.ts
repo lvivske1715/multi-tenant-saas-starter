@@ -3,12 +3,9 @@ import "server-only";
 import type { Route } from "next";
 import { z } from "zod";
 
-import { PASSWORD_LENGTH_MESSAGE, PASSWORD_MIN_LENGTH } from "@/lib/password";
+import { newPasswordSchema, personNameSchema } from "@/lib/schemas";
 
 import { DEFAULT_NEXT } from "./access";
-
-const NAME_MAX = 80;
-const NAME_MESSAGE = `Enter your name, up to ${String(NAME_MAX)} characters.`;
 
 export const emailSchema = z
   .string()
@@ -16,30 +13,21 @@ export const emailSchema = z
   .toLowerCase()
   .pipe(z.email("Enter a valid email address."));
 
-const passwordSchema = z.string().min(PASSWORD_MIN_LENGTH, PASSWORD_LENGTH_MESSAGE);
-
-export const nameSchema = z
-  .string()
-  .trim()
-  .min(1, NAME_MESSAGE)
-  .max(NAME_MAX, NAME_MESSAGE)
-  .refine((value) => !/\p{C}/u.test(value), NAME_MESSAGE);
-
 export const signInForm = z.object({
   email: emailSchema,
   password: z.string().min(1, "Enter your password."),
 });
 
 export const signUpForm = z.object({
-  name: nameSchema,
+  name: personNameSchema,
   email: emailSchema,
-  password: passwordSchema,
+  password: newPasswordSchema,
 });
 
 export const emailForm = z.object({ email: emailSchema });
 
 export const newPasswordForm = z
-  .object({ password: passwordSchema, confirm: z.string() })
+  .object({ password: newPasswordSchema, confirm: z.string() })
   .refine((value) => value.password === value.confirm, {
     path: ["confirm"],
     error: "Passwords do not match.",

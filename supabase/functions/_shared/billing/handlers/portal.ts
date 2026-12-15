@@ -34,7 +34,7 @@ async function openBillingPortal(req: Request, deps: PortalDeps): Promise<Respon
 
   const url = await deps.gateway.openPortal({
     customer,
-    returnUrl: `${deps.appUrl}/o/${organization.slug}/billing`,
+    returnUrl: `${deps.appUrl}/org/${organization.slug}/billing`,
   });
   return json({ url });
 }

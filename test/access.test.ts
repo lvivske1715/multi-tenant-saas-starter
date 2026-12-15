@@ -9,6 +9,12 @@ describe("route access", () => {
     );
   });
 
+  it("sends a signed-out visitor of an invitation link to sign-in and back", () => {
+    expect(accessRedirect({ pathname: "/invite/abc", search: "", signedIn: false })).toBe(
+      "/sign-in?next=%2Finvite%2Fabc",
+    );
+  });
+
   it("lets a signed-out visitor open sign-in", () => {
     expect(accessRedirect({ pathname: "/sign-in", search: "", signedIn: false })).toBeNull();
   });

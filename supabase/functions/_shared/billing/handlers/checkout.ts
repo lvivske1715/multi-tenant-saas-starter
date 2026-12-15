@@ -55,7 +55,7 @@ async function startCheckout(req: Request, deps: CheckoutDeps): Promise<Response
   }
 
   const customer = await ensureCustomer(deps, organization);
-  const billingUrl = `${deps.appUrl}/o/${organization.slug}/billing`;
+  const billingUrl = `${deps.appUrl}/org/${organization.slug}/billing`;
 
   const url = await deps.gateway.openCheckout({
     customer,

@@ -1,9 +1,9 @@
 import "server-only";
 
+import { personNameSchema } from "@/lib/schemas";
 import { getSessionlessSupabase, getSupabase } from "@/lib/supabase/server";
 import type { Client } from "@/lib/supabase/types";
 
-import { nameSchema } from "./schemas";
 import type { EmailLink, EmailLinkType } from "./schemas";
 
 export type AuthError =
@@ -62,7 +62,7 @@ export async function getSessionUser(client: Client): Promise<SessionUser | null
   return {
     id: claims.sub,
     email: claims.email ?? null,
-    name: nameSchema.safeParse(claims.user_metadata?.name).data ?? null,
+    name: personNameSchema.safeParse(claims.user_metadata?.name).data ?? null,
   };
 }
 
