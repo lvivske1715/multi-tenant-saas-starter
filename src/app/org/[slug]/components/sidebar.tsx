@@ -6,12 +6,16 @@ import { usePathname } from "next/navigation";
 import { cx } from "@/lib/cx";
 import { displayName } from "@/lib/helpers";
 import { orgPath } from "@/lib/routes";
+import { canReadAuditLog } from "@/lib/team";
 import type { MyInvitation, MyOrganization } from "@/server/organizations";
 
 import { OrgSwitcher } from "./org-switcher";
 
 const NAV = [
+  { section: "projects", label: "Projects" },
   { section: "members", label: "Members" },
+  { section: "billing", label: "Billing" },
+  { section: "audit", label: "Audit log" },
   { section: "settings", label: "Settings" },
 ] as const;
 
@@ -24,6 +28,7 @@ export function Sidebar({
   onNavigate,
 }: ShellProps & { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const items = NAV.filter(({ section }) => section !== "audit" || canReadAuditLog(current.role));
 
   return (
     <nav aria-label="Organization" className="flex h-full flex-col gap-5 px-3 py-4">
@@ -36,7 +41,7 @@ export function Sidebar({
         onNavigate={onNavigate}
       />
       <div className="flex flex-col gap-0.5">
-        {NAV.map(({ section, label }) => {
+        {items.map(({ section, label }) => {
           const href = orgPath(current.slug, section);
           const active = pathname.startsWith(href);
           return (

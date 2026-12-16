@@ -1,6 +1,6 @@
 import type { Route } from "next";
 
-export function orgPath(slug: string, section = "members"): Route {
+export function orgPath(slug: string, section = "projects"): Route {
   return `/org/${slug}/${section}` as Route;
 }
 

@@ -13,6 +13,10 @@ export const ROLE_LABEL: Record<Role, string> = {
 
 export { canManageMembers as canManage } from "../../supabase/functions/_shared/invitations/types";
 
+export function canReadAuditLog(role: string) {
+  return role === "owner" || role === "admin";
+}
+
 export function getCurrentPlan(subscriptions: { plan: string; status: string }[]): PlanId {
   let best: PlanId = "free";
   for (const { plan, status } of subscriptions) {
@@ -25,6 +29,10 @@ export function getCurrentPlan(subscriptions: { plan: string; status: string }[]
 
 export function getSeatLimit(plan: PlanId): number | null {
   return PLANS[plan].seatLimit;
+}
+
+export function getProjectLimit(plan: PlanId): number | null {
+  return PLANS[plan].projectLimit;
 }
 
 export function getPlanName(plan: PlanId): string {
