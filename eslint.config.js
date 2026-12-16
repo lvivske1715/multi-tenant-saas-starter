@@ -7,9 +7,13 @@ import tseslint from "typescript-eslint";
 export default defineConfig(
   globalIgnores([
     ".next/",
+    "test-results/",
+    "playwright-report/",
     "next-env.d.ts",
     "src/lib/supabase/database.types.ts",
     "supabase/functions/",
+    "scripts/",
+    ".scratch/",
   ]),
   nextVitals,
   js.configs.recommended,
