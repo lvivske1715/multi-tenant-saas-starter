@@ -94,6 +94,31 @@ jobs:
 
       - run: yarn functions:test
 
+  e2e:
+    name: End-to-end
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - run: corepack enable
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      - run: yarn install --immutable
+
+      - run: yarn supabase start -x studio,imgproxy,vector,logflare
+
+      - name: Export local stack credentials
+        run: yarn db:env:test > .env.test
+
+      - run: yarn playwright install --with-deps chromium
+
+      - run: yarn e2e
+
   audit:
     name: Dependency audit
     runs-on: ubuntu-latest

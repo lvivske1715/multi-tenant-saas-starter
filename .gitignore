@@ -15,3 +15,5 @@ supabase/.temp
 .scratch
 .DS_Store
 *.log
+test-results/
+playwright-report/
