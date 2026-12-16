@@ -24,9 +24,15 @@ export function NewOrgForm() {
   const [emails, setEmails] = useState<string[]>([]);
   const [errors, setErrors] = useState<{ name?: string; slug?: string; form?: string }>({});
   const [pending, setPending] = useState(false);
+  const [unsent, setUnsent] = useState<{ slug: string; count: number } | null>(null);
 
   async function submit(event: SyntheticEvent) {
     event.preventDefault();
+    if (unsent) {
+      router.push(orgPath(unsent.slug, "members"));
+      router.refresh();
+      return;
+    }
     const parsedName = organizationNameSchema.safeParse(name);
     const parsedSlug = slugSchema.safeParse(slug);
     const next: typeof errors = {};
@@ -52,12 +58,20 @@ export function NewOrgForm() {
         .select("id")
         .eq("slug", parsedSlug.data)
         .single();
-      if (created) {
-        await callFunction(client, "send-invitation", {
-          organizationId: created.id,
-          emails,
-          role: "member",
-        });
+      const result = created
+        ? await callFunction<{ results: { status: string }[] }>(client, "send-invitation", {
+            organizationId: created.id,
+            emails,
+            role: "member",
+          })
+        : null;
+      const failed = result?.ok
+        ? result.data.results.filter((item) => item.status !== "sent").length
+        : emails.length;
+      if (failed > 0) {
+        setPending(false);
+        setUnsent({ slug: parsedSlug.data, count: failed });
+        return;
       }
     }
     router.push(orgPath(parsedSlug.data));
@@ -78,6 +92,11 @@ export function NewOrgForm() {
       </div>
       <div className="flex flex-col gap-5 px-7 py-6">
         {errors.form ? <Alert>{errors.form}</Alert> : null}
+        {unsent ? (
+          <Alert>
+            {`The organization was created, but ${String(unsent.count)} ${unsent.count === 1 ? "invitation was" : "invitations were"} not sent. Invite them again from Members.`}
+          </Alert>
+        ) : null}
         <div className="flex flex-col gap-2">
           <Label htmlFor="org-name" className="text-[14px]">
             Name
@@ -136,7 +155,7 @@ export function NewOrgForm() {
           disabled={pending}
           className="h-[42px] px-[18px] text-[14px] font-medium"
         >
-          {pending ? "Creating..." : "Create organization"}
+          {pending ? "Creating..." : unsent ? "Continue" : "Create organization"}
         </Button>
       </div>
     </form>

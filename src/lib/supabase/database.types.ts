@@ -169,6 +169,9 @@ isOneToOne: false
               "email": string,"joined_at": string,"name": string,"role": Database["public"]['Enums']["membership_role"],"user_id": string
             }[]
                            },
+"organization_seat_usage":
+{ Args: { "organization_id": string }; Returns: number
+                           },
 "remove_member":
 { Args: { "organization_id": string,"user_id": string }; Returns: undefined
                            },

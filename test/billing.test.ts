@@ -58,6 +58,44 @@ describe("plan limits", () => {
   });
 });
 
+describe("seat usage", () => {
+  let owner: TestUser;
+  let member: TestMember;
+  let outsider: TestUser;
+  let outsiderClient: UserClient;
+  let orgId: string;
+
+  beforeAll(async () => {
+    owner = await createConfirmedUser();
+    const ownerClient = await signInAs(owner);
+    orgId = await createOrganization(ownerClient, "Seats Org");
+    member = await addMember(ownerClient, orgId, "member");
+    const invited = await ownerClient
+      .from("invitations")
+      .insert({ organization_id: orgId, email: "pending@example.test", role: "member" });
+    expect(invited.error).toBeNull();
+    outsider = await createConfirmedUser();
+    outsiderClient = await signInAs(outsider);
+  });
+
+  afterAll(async () => {
+    await serviceClient().from("organizations").delete().eq("id", orgId);
+    await Promise.all([owner, member, outsider].map((user) => deleteUser(user.id)));
+  });
+
+  it("counts pending invitations for a member and gives an outsider nothing", async () => {
+    const forMember = await member.client.rpc("organization_seat_usage", {
+      organization_id: orgId,
+    });
+    expect(forMember.data).toBe(3);
+
+    const forOutsider = await outsiderClient.rpc("organization_seat_usage", {
+      organization_id: orgId,
+    });
+    expect(forOutsider.data).toBeNull();
+  });
+});
+
 describe("plan config", () => {
   const client = new pg.Client({ connectionString: testEnv("SUPABASE_DB_URL") });
 
