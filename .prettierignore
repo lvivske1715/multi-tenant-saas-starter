@@ -4,3 +4,5 @@ src/lib/supabase/database.types.ts
 supabase/functions
 .scratch
 scripts
+test-results
+playwright-report
